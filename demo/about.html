@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>درباره ما - فروشگاه لباس مد</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* استایل پایه و رفعست */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* نوار ناوبری */
+        .navbar {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 0 5%;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .nav-logo a {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #e63946;
+            text-decoration: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-item {
+            margin-left: 2rem;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover {
+            color: #e63946;
+        }
+
+        .nav-icons {
+            display: flex;
+        }
+
+        .icon-link {
+            color: #333;
+            margin-left: 1rem;
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+
+        .icon-link:hover {
+            color: #e63946;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .bar {
+            width: 25px;
+            height: 3px;
+            background-color: #333;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* هیرو بخش درباره ما */
+        .about-hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 50vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+            animation: fadeIn 1.5s ease;
+        }
+
+        .about-hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: slideDown 1s ease;
+        }
+
+        .about-hero-content p {
+            font-size: 1.2rem;
+            animation: slideUp 1s ease;
+        }
+
+        /* بخش معرفی */
+        .intro-section {
+            padding: 5rem 5%;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s ease;
+        }
+
+        .intro-section.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .intro-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #e63946;
+            position: relative;
+            display: inline-block;
+        }
+
+        .intro-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: #e63946;
+            border-radius: 2px;
+        }
+
+        .intro-section p {
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        /* بخش تیم */
+        .team-section {
+            padding: 5rem 5%;
+            background-color: #fff;
+        }
+
+        .team-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #333;
+        }
+
+        .team-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .team-member {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        .team-member.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .team-member:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .team-member-img {
+            width: 100%;
+            height: 300px;
+            overflow: hidden;
+        }
+
+        .team-member-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .team-member:hover .team-member-img img {
+            transform: scale(1.1);
+        }
+
+        .team-member-info {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .team-member-info h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.5rem;
+            color: #333;
+        }
+
+        .team-member-info p {
+            color: #e63946;
+            font-weight: 500;
+        }
+
+        .team-member-info .social-links {
+            margin-top: 1rem;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .team-member-info .social-links a {
+            color: #333;
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+
+        .team-member-info .social-links a:hover {
+            color: #e63946;
+        }
+
+        /* بخش ارزش‌ها */
+        .values-section {
+            padding: 5rem 5%;
+            background-color: #f8f9fa;
+        }
+
+        .values-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #333;
+        }
+
+        .values-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .value-card {
+            background-color: #fff;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        .value-card.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .value-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .value-icon {
+            font-size: 3rem;
+            color: #e63946;
+            margin-bottom: 1rem;
+        }
+
+        .value-card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            color: #333;
+        }
+
+        .value-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* بخش آمار */
+        .stats-section {
+            padding: 5rem 5%;
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: #fff;
+            text-align: center;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .stat-item {
+            padding: 2rem;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        .stat-item.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #e63946;
+        }
+
+        .stat-text {
+            font-size: 1.2rem;
+        }
+
+        /* فوتر */
+        .footer {
+            background-color: #333;
+            color: #fff;
+            padding: 3rem 5% 1rem;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section ul li a:hover {
+            color: #e63946;
+        }
+
+        .newsletter-form {
+            display: flex;
+            margin-top: 1rem;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 30px 0 0 30px;
+            outline: none;
+        }
+
+        .newsletter-form button {
+            background-color: #e63946;
+            color: #fff;
+            border: none;
+            padding: 0 1.5rem;
+            border-radius: 0 30px 30px 0;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #555;
+        }
+
+        /* انیمیشن‌ها */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* رسپانسیو */
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                right: -100%;
+                top: 70px;
+                flex-direction: column;
+                background-color: #fff;
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
+                padding: 2rem 0;
+            }
+
+            .nav-menu.active {
+                right: 0;
+            }
+
+            .nav-item {
+                margin: 1.5rem 0;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hamburger.active .bar:nth-child(2) {
+                opacity: 0;
+            }
+
+            .hamburger.active .bar:nth-child(1) {
+                transform: translateY(8px) rotate(45deg);
+            }
+
+            .hamburger.active .bar:nth-child(3) {
+                transform: translateY(-8px) rotate(-45deg);
+            }
+
+            .about-hero-content h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- نوار导航 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html">Fashion Style Modern</a>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">خانه</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">محصولات</a>
+                </li>
+                <li class="nav-item">
+                    <a href="about.html" class="nav-link">درباره ما</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">تماس با ما</a>
+                </li>
+            </ul>
+            <div class="nav-icons">
+                <a href="#" class="icon-link"><i class="fas fa-search"></i></a>
+                <a href="#" class="icon-link"><i class="fas fa-shopping-cart"></i></a>
+                <a href="#" class="icon-link"><i class="fas fa-user"></i></a>
+            </div>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- هیرو بخش درباره ما -->
+    <section class="about-hero">
+        <div class="about-hero-content">
+            <h1>درباره ما</h1>
+            <p>با فروشگاه مد آشنا شوید و تیم پشت صحنه ما را بشناسید</p>
+        </div>
+    </section>
+
+    <!-- بخش معرفی -->
+    <section class="intro-section" id="intro">
+        <h2>داستان ما</h2>
+        <p>فروشگاه مد در سال ۱۳۹۵ با هدف ارائه بهترین و به‌روزترین طرح‌های لباس برای تمامی سلیقه‌ها تأسیس شد. ما بر این باوریم که پوشش مناسب نه تنها باعث افزایش اعتماد به نفس می‌شود، بلکه می‌تواند بیانگر شخصیت و سبک زندگی هر فرد باشد.</p>
+        <p>تیم ما متشکل از طراحان مجرب و متخصصان مد است که با دقت و ظرافت، بهترین محصولات را برای شما انتخاب می‌کنند. ما به کیفیت، اصالت و رضایت مشتریان خود اهمیت زیادی می‌دهیم و همواره در تلاشیم تا تجربه خریدی لذت‌بخش را برای شما فراهم کنیم.</p>
+    </section>
+
+    <!-- بخش تیم -->
+    <section class="team-section">
+        <h2>تیم ما</h2>
+        <div class="team-container">
+            <div class="team-member">
+                <div class="team-member-img">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="مدیرعامل">
+                </div>
+                <div class="team-member-info">
+                    <h3>سارا محمدی</h3>
+                    <p>مدیرعامل و بنیان‌گذار</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="team-member">
+                <div class="team-member-img">
+                    <img src="https://images.unsplash.com/photo-1567532939604-b6b5b0db1604?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="طراح مد">
+                </div>
+                <div class="team-member-info">
+                    <h3>نگین رضایی</h3>
+                    <p>طراح ارشد مد</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="team-member">
+                <div class="team-member-img">
+                    <img src="https://images.unsplash.com/photo-1552058544-f2b08422138a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="مدیر فروش">
+                </div>
+                <div class="team-member-info">
+                    <h3>امیر حسینی</h3>
+                    <p>مدیر فروش</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="team-member">
+                <div class="team-member-img">
+                    <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="متخصص بازاریابی">
+                </div>
+                <div class="team-member-info">
+                    <h3>فاطمه کریمی</h3>
+                    <p>متخصص بازاریابی</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- بخش ارزش‌ها -->
+    <section class="values-section">
+        <h2>ارزش‌های ما</h2>
+        <div class="values-container">
+            <div class="value-card">
+                <div class="value-icon">
+                    <i class="fas fa-star"></i>
+                </div>
+                <h3>کیفیت برتر</h3>
+                <p>ما تنها بهترین مواد و دوخت را برای محصولات خود انتخاب می‌کنیم تا رضایت کامل شما را جلب کنیم.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon">
+                    <i class="fas fa-lightbulb"></i>
+                </div>
+                <h3>خلاقیت و نوآوری</h3>
+                <p>همواره در تلاشیم تا با ایده‌های جدید و خلاقانه، سبک‌های منحصر به فردی را ارائه دهیم.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <h3>رضایت مشتری</h3>
+                <p>رضایت شما اولویت اصلی ماست و همواره در تلاشیم تا بهترین خدمات را ارائه دهیم.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- بخش آمار -->
+    <section class="stats-section">
+        <h2>دستاوردهای ما</h2>
+        <div class="stats-container">
+            <div class="stat-item">
+                <div class="stat-number" id="customers-count">5000+</div>
+                <div class="stat-text">مشتری راضی</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="products-count">1200+</div>
+                <div class="stat-text">محصول متنوع</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="years-count">8+</div>
+                <div class="stat-text">سال تجربه</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="branches-count">5+</div>
+                <div class="stat-text">شعبه در سراسر کشور</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- فوتر -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>درباره ما</h3>
+                <p>فروشگاه لباس مد با ارائه بهترین و به روزترین طرح‌های لباس برای تمامی سلیقه‌ها</p>
+            </div>
+            <div class="footer-section">
+                <h3>لینک‌های سریع</h3>
+                <ul>
+                    <li><a href="index.html">خانه</a></li>
+                    <li><a href="#">محصولات</a></li>
+                    <li><a href="about.html">درباره ما</a></li>
+                    <li><a href="#">تماس با ما</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>تماس با ما</h3>
+                <p>آدرس: تهران، خیابان نمونه، پلاک ۱۲۳</p>
+                <p>تلفن: ۰۲۱-۱۲۳۴۵۶۷۸</p>
+                <p>ایمیل: info@example.com</p>
+            </div>
+            <div class="footer-section">
+                <h3>عضویت در خبرنامه</h3>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="ایمیل خود را وارد کنید">
+                    <button type="submit">عضویت</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2023 طراحی شده توسط شما. تمامی حقوق محفوظ است.</p>
+        </div>
+    </footer>
+
+    <script>
+        // منو汉堡导航
+        const hamburger = document.querySelector(".hamburger");
+        const navMenu = document.querySelector(".nav-menu");
+
+        hamburger.addEventListener("click", () => {
+            hamburger.classList.toggle("active");
+            navMenu.classList.toggle("active");
+        });
+
+        document.querySelectorAll(".nav-link").forEach(n => n.addEventListener("click", () => {
+            hamburger.classList.remove("active");
+            navMenu.classList.remove("active");
+        }));
+
+        // انیمیشن اسکرول
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.intro-section, .team-member, .value-card, .stat-item');
+            
+            elements.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.3;
+                
+                if (elementPosition < screenPosition) {
+                    element.classList.add('animated');
+                }
+            });
+        }
+
+        // شمارنده انیمیشن
+        function animateCounter() {
+            const counters = document.querySelectorAll('.stat-number');
+            const speed = 200;
+            
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-target'));
+                const count = parseInt(counter.innerText);
+                const increment = Math.ceil(target / speed);
+                
+                if (count < target) {
+                    counter.innerText = count + increment;
+                    setTimeout(() => animateCounter(), 1);
+                } else {
+                    counter.innerText = target + '+';
+                }
+            });
+        }
+
+        // مقداردهی اولیه برای انیمیشن اسکرول
+        document.addEventListener('DOMContentLoaded', () => {
+            // تنظیم مقادیر هدف برای شمارنده
+            document.getElementById('customers-count').setAttribute('data-target', '5000');
+            document.getElementById('products-count').setAttribute('data-target', '1200');
+            document.getElementById('years-count').setAttribute('data-target', '8');
+            document.getElementById('branches-count').setAttribute('data-target', '5');
+            
+            // فراخوانی اسکرول برای عناصری که در viewport هستند
+            window.addEventListener('scroll', animateOnScroll);
+            window.dispatchEvent(new Event('scroll'));
+            
+            // شروع انیمیشن شمارنده
+            setTimeout(animateCounter, 1000);
+        });
+    </script>
+</body>
+</html>

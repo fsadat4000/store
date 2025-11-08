@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فروشگاه لباس مد | استایل شیک برای شما</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- نوار导航 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="#">Fashion Style Modern</a>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#" class="nav-link">خانه</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">محصولات</a>
+                </li>
+                <li class="nav-item">
+                    <a href="about.html" class="nav-link">درباره ما</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">تماس با ما</a>
+                </li>
+            </ul>
+            <div class="nav-icons">
+                <a href="#" class="icon-link"><i class="fas fa-search"></i></a>
+                <a href="#" class="icon-link"><i class="fas fa-shopping-cart"></i></a>
+                <a href="#" class="icon-link"><i class="fas fa-user"></i></a>
+            </div>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- هدر با اسلایدر -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1>لباس‌های شیک و مدرن</h1>
+            <p>مجموعه‌ای از برترین طراحی‌های فصل برای استایل منحصر به فرد شما</p>
+            <a href="#" class="btn">مشاهده محصولات</a>
+        </div>
+    </header>
+
+    <!-- بخش دسته‌بندی‌ها -->
+    <section class="categories">
+        <h2>دسته‌بندی‌ها</h2>
+        <div class="category-container">
+            <div class="category-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSVDxvAElx6e7hB6iHVBZj7u59s0yK2lLE0uA&s" alt="لباس زنانه">
+                <div class="category-info">
+                    <h3>لباس زنانه</h3>
+                    <a href="#">مشاهده محصولات</a>
+                </div>
+            </div>
+            <div class="category-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTDT8F6YiNkjUKY9WqfYJTRiSzdqfSJqkv1pw&s" alt="لباس مردانه">
+                <div class="category-info">
+                    <h3>لباس مردانه</h3>
+                    <a href="#">مشاهده محصولات</a>
+                </div>
+            </div>
+            <div class="category-card">
+                <img src="data:image/jpeg;base64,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" alt="لباس بچگانه">
+                <div class="category-info">
+                    <h3>لباس بچگانه</h3>
+                    <a href="#">مشاهده محصولات</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- بخش محصولات ویژه -->
+    <section class="featured-products">
+        <h2>محصولات ویژه</h2>
+        <div class="products-container">
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQRO-dlFJjzKBY3xVg483Hr8ZSr6PZq4xHurw&s" alt="پیراهن مجلسی">
+                    <div class="product-overlay">
+                        <button class="add-to-cart">افزودن به سبد خرید</button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3>پیراهن مجلسی زنانه</h3>
+                    <p>۲۹۰,۰۰۰ تومان</p>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTzTeim2keKk0lz-YQP41VwMl6thmNbuPI2Sg&s" alt="کت و شلوار">
+                    <div class="product-overlay">
+                        <button class="add-to-cart">افزودن به سبد خرید</button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3>کت و شلوار مردانه</h3>
+                    <p>۴۵۰,۰۰۰ تومان</p>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="https://www.banimode.com/blog/wp-content/uploads/2022/11/1b02a2e430221a1c1ee4a1e1b1d12b5c.jpg" alt="پلیور زنانه">
+                    <div class="product-overlay">
+                        <button class="add-to-cart">افزودن به سبد خرید</button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3>پلیور زنانه</h3>
+                    <p>۱۸۰,۰۰۰ تومان</p>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="./images/men-jhacket.jpg" alt="ژاکت مردانه">
+                    <div class="product-overlay">
+                        <button class="add-to-cart">افزودن به سبد خرید</button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3>ژاکت مردانه</h3>
+                    <p>۲۲۰,۰۰۰ تومان</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- بخش ویژه -->
+    <section class="special-offer">
+        <div class="offer-content">
+            <h2>تخفیف ویژه فصل</h2>
+            <p>تا ۵۰٪ تخفیف برای خریدهای بالای ۵۰۰,۰۰۰ تومان</p>
+            <a href="#" class="btn">همین حالا خرید کنید</a>
+        </div>
+    </section>
+
+    <!-- فوتر -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>درباره ما</h3>
+                <p>فروشگاه لباس مد با ارائه بهترین و به روزترین طرح‌های لباس برای تمامی سلیقه‌ها</p>
+            </div>
+            <div class="footer-section">
+                <h3>لینک‌های سریع</h3>
+                <ul>
+                    <li><a href="#">خانه</a></li>
+                    <li><a href="#">محصولات</a></li>
+                    <li><a href="#">درباره ما</a></li>
+                    <li><a href="#">تماس با ما</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>تماس با ما</h3>
+                <p>آدرس: تهران، خیابان نمونه، پلاک ۱۲۳</p>
+                <p>تلفن: ۰۲۱-۱۲۳۴۵۶۷۸</p>
+                <p>ایمیل: info@example.com</p>
+            </div>
+            <div class="footer-section">
+                <h3>عضویت در خبرنامه</h3>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="ایمیل خود را وارد کنید">
+                    <button type="submit">عضویت</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2023 طراحی شده توسط شما. تمامی حقوق محفوظ است.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
